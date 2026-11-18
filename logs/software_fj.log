@@ -1,0 +1,98 @@
+2026-11-18 13:13:33,386 | INFO     | software_fj.simulacion | ===== INICIO DE SIMULACIÓN =====
+2026-11-18 13:13:33,386 | INFO     | software_fj.gestor | Registrar cliente 'ana maría gómez' -> OK
+2026-11-18 13:13:33,387 | ERROR    | software_fj.gestor | Registrar cliente 'Pedro' -> ClienteInvalidoError: El documento debe tener entre 5 y 12 dígitos.
+2026-11-18 13:13:33,387 | ERROR    | software_fj.gestor | Registrar cliente 'Luis Pérez' -> ClienteInvalidoError: El teléfono debe tener entre 7 y 10 dígitos.
+2026-11-18 13:13:33,387 | INFO     | software_fj.gestor | Registrar cliente 'Carlos Ruiz' -> OK
+2026-11-18 13:13:33,387 | ERROR    | software_fj.gestor | Registrar cliente 'Ana Duplicada' -> ClienteInvalidoError: Ya existe un cliente con documento 1094567890.
+2026-11-18 13:13:33,387 | INFO     | software_fj.gestor | Registrar servicio Sala Ejecutiva -> OK
+2026-11-18 13:13:33,387 | ERROR    | software_fj.gestor | Registrar servicio Proyector (tarifa negativa) -> ServicioInvalidoError: Tarifa por hora inválida: -100
+2026-11-18 13:13:33,387 | INFO     | software_fj.gestor | Registrar servicio Portátil -> OK
+2026-11-18 13:13:33,387 | INFO     | software_fj.gestor | Registrar servicio Asesoría Cloud -> OK
+2026-11-18 13:13:33,388 | ERROR    | software_fj.gestor | Registrar servicio Asesoría X (nivel inválido) -> ServicioInvalidoError: Nivel de asesor inválido: 'gurú'
+2026-11-18 13:13:33,388 | INFO     | software_fj.gestor | Crear reserva -> OK
+2026-11-18 13:13:33,388 | INFO     | software_fj.reserva | Reserva RES-001 confirmada
+2026-11-18 13:13:33,388 | INFO     | software_fj.gestor | Confirmar reserva -> OK
+2026-11-18 13:13:33,388 | DEBUG    | software_fj.servicios | Costo calculado para SRV-001: 192780.00
+2026-11-18 13:13:33,388 | DEBUG    | software_fj.servicios | Fin de cálculo de costo para SRV-001
+2026-11-18 13:13:33,388 | INFO     | software_fj.reserva | Reserva RES-001 procesada. Total: 192780.00
+2026-11-18 13:13:33,388 | DEBUG    | software_fj.reserva | Intento de procesamiento finalizado para RES-001
+2026-11-18 13:13:33,388 | INFO     | software_fj.gestor | Procesar reserva -> OK
+2026-11-18 13:13:33,388 | ERROR    | software_fj.gestor | Crear reserva -> ReservaInvalidaError: No se pudo crear la reserva: Una asesoría no puede superar 8 horas.
+2026-11-18 13:13:33,388 | INFO     | software_fj.gestor | Crear reserva -> OK
+2026-11-18 13:13:33,388 | ERROR    | software_fj.reserva | Fallo al procesar RES-003: Solo se procesan reservas confirmadas.
+2026-11-18 13:13:33,388 | DEBUG    | software_fj.reserva | Intento de procesamiento finalizado para RES-003
+2026-11-18 13:13:33,388 | ERROR    | software_fj.gestor | Procesar reserva -> OperacionNoPermitidaError: Solo se procesan reservas confirmadas.
+2026-11-18 13:13:33,388 | INFO     | software_fj.reserva | Reserva RES-003 confirmada
+2026-11-18 13:13:33,388 | INFO     | software_fj.gestor | Confirmar reserva -> OK
+2026-11-18 13:13:33,388 | DEBUG    | software_fj.servicios | Costo calculado para SRV-003: 201600.00
+2026-11-18 13:13:33,388 | DEBUG    | software_fj.servicios | Fin de cálculo de costo para SRV-003
+2026-11-18 13:13:33,388 | INFO     | software_fj.reserva | Reserva RES-003 procesada. Total: 201600.00
+2026-11-18 13:13:33,388 | DEBUG    | software_fj.reserva | Intento de procesamiento finalizado para RES-003
+2026-11-18 13:13:33,388 | INFO     | software_fj.gestor | Procesar reserva -> OK
+2026-11-18 13:13:33,388 | ERROR    | software_fj.gestor | Cancelar reserva -> OperacionNoPermitidaError: No se puede cancelar una reserva en estado Procesada.
+2026-11-18 13:13:33,388 | ERROR    | software_fj.gestor | Crear reserva -> ReservaInvalidaError: No se pudo crear la reserva: El servicio SRV-003 no está disponible.
+2026-11-18 13:13:33,388 | ERROR    | software_fj.gestor | Crear reserva -> ReservaInvalidaError: No se pudo crear la reserva: La reserva requiere un cliente válido.
+2026-11-18 13:13:33,388 | INFO     | software_fj.gestor | Crear reserva -> OK
+2026-11-18 13:13:33,388 | ERROR    | software_fj.reserva | Fallo al procesar RES-006: Solo se procesan reservas confirmadas.
+2026-11-18 13:13:33,388 | DEBUG    | software_fj.reserva | Intento de procesamiento finalizado para RES-006
+2026-11-18 13:13:33,388 | ERROR    | software_fj.gestor | Procesar reserva -> OperacionNoPermitidaError: Solo se procesan reservas confirmadas.
+2026-11-18 13:13:33,388 | INFO     | software_fj.reserva | Reserva RES-006 cancelada
+2026-11-18 13:13:33,388 | INFO     | software_fj.gestor | Cancelar reserva -> OK
+2026-11-18 13:13:33,388 | ERROR    | software_fj.gestor | Cancelar reserva -> OperacionNoPermitidaError: No se puede cancelar una reserva en estado Cancelada.
+2026-11-18 13:13:33,388 | ERROR    | software_fj.gestor | Procesar reserva -> ReservaInvalidaError: La reserva no existe (la creación falló antes).
+2026-11-18 13:13:33,388 | INFO     | software_fj.simulacion | ===== FIN DE SIMULACIÓN (éxitos=13, fallos=13) =====
+2026-11-18 13:13:33,468 | DEBUG    | software_fj.servicios | Fin de cálculo de costo para SRV-002
+2026-11-18 13:13:33,468 | ERROR    | software_fj.reserva | Fallo al procesar RES-001: Solo se procesan reservas confirmadas.
+2026-11-18 13:13:33,468 | DEBUG    | software_fj.reserva | Intento de procesamiento finalizado para RES-001
+2026-11-18 13:13:33,468 | INFO     | software_fj.reserva | Reserva RES-001 confirmada
+2026-11-18 13:13:33,468 | DEBUG    | software_fj.servicios | Costo calculado para SRV-006: 142800.00
+2026-11-18 13:13:33,468 | DEBUG    | software_fj.servicios | Fin de cálculo de costo para SRV-006
+2026-11-18 13:13:33,468 | INFO     | software_fj.reserva | Reserva RES-001 procesada. Total: 142800.00
+2026-11-18 13:13:33,468 | DEBUG    | software_fj.reserva | Intento de procesamiento finalizado para RES-001
+2026-11-18 13:13:33,468 | DEBUG    | software_fj.servicios | Costo calculado para SRV-008: 60000.00
+2026-11-18 13:13:33,468 | DEBUG    | software_fj.servicios | Fin de cálculo de costo para SRV-008
+2026-11-18 13:13:33,468 | DEBUG    | software_fj.servicios | Costo calculado para SRV-008: 54000.00
+2026-11-18 13:13:33,469 | DEBUG    | software_fj.servicios | Fin de cálculo de costo para SRV-008
+2026-11-18 13:13:45,981 | INFO     | software_fj.simulacion | ===== INICIO DE SIMULACIÓN =====
+2026-11-18 13:13:45,982 | INFO     | software_fj.gestor | Registrar cliente 'ana maría gómez' -> OK
+2026-11-18 13:13:45,982 | ERROR    | software_fj.gestor | Registrar cliente 'Pedro' -> ClienteInvalidoError: El documento debe tener entre 5 y 12 dígitos.
+2026-11-18 13:13:45,982 | ERROR    | software_fj.gestor | Registrar cliente 'Luis Pérez' -> ClienteInvalidoError: El teléfono debe tener entre 7 y 10 dígitos.
+2026-11-18 13:13:45,982 | INFO     | software_fj.gestor | Registrar cliente 'Carlos Ruiz' -> OK
+2026-11-18 13:13:45,982 | ERROR    | software_fj.gestor | Registrar cliente 'Ana Duplicada' -> ClienteInvalidoError: Ya existe un cliente con documento 1094567890.
+2026-11-18 13:13:45,982 | INFO     | software_fj.gestor | Registrar servicio Sala Ejecutiva -> OK
+2026-11-18 13:13:45,982 | ERROR    | software_fj.gestor | Registrar servicio Proyector (tarifa negativa) -> ServicioInvalidoError: Tarifa por hora inválida: -100
+2026-11-18 13:13:45,982 | INFO     | software_fj.gestor | Registrar servicio Portátil -> OK
+2026-11-18 13:13:45,982 | INFO     | software_fj.gestor | Registrar servicio Asesoría Cloud -> OK
+2026-11-18 13:13:45,982 | ERROR    | software_fj.gestor | Registrar servicio Asesoría X (nivel inválido) -> ServicioInvalidoError: Nivel de asesor inválido: 'gurú'
+2026-11-18 13:13:45,982 | INFO     | software_fj.gestor | Crear reserva -> OK
+2026-11-18 13:13:45,982 | INFO     | software_fj.reserva | Reserva RES-001 confirmada
+2026-11-18 13:13:45,982 | INFO     | software_fj.gestor | Confirmar reserva -> OK
+2026-11-18 13:13:45,982 | DEBUG    | software_fj.servicios | Costo calculado para SRV-001: 192780.00
+2026-11-18 13:13:45,982 | DEBUG    | software_fj.servicios | Fin de cálculo de costo para SRV-001
+2026-11-18 13:13:45,982 | INFO     | software_fj.reserva | Reserva RES-001 procesada. Total: 192780.00
+2026-11-18 13:13:45,982 | DEBUG    | software_fj.reserva | Intento de procesamiento finalizado para RES-001
+2026-11-18 13:13:45,982 | INFO     | software_fj.gestor | Procesar reserva -> OK
+2026-11-18 13:13:45,982 | ERROR    | software_fj.gestor | Crear reserva -> ReservaInvalidaError: No se pudo crear la reserva: Una asesoría no puede superar 8 horas.
+2026-11-18 13:13:45,982 | INFO     | software_fj.gestor | Crear reserva -> OK
+2026-11-18 13:13:45,982 | ERROR    | software_fj.reserva | Fallo al procesar RES-003: Solo se procesan reservas confirmadas.
+2026-11-18 13:13:45,982 | DEBUG    | software_fj.reserva | Intento de procesamiento finalizado para RES-003
+2026-11-18 13:13:45,982 | ERROR    | software_fj.gestor | Procesar reserva -> OperacionNoPermitidaError: Solo se procesan reservas confirmadas.
+2026-11-18 13:13:45,982 | INFO     | software_fj.reserva | Reserva RES-003 confirmada
+2026-11-18 13:13:45,982 | INFO     | software_fj.gestor | Confirmar reserva -> OK
+2026-11-18 13:13:45,982 | DEBUG    | software_fj.servicios | Costo calculado para SRV-003: 201600.00
+2026-11-18 13:13:45,982 | DEBUG    | software_fj.servicios | Fin de cálculo de costo para SRV-003
+2026-11-18 13:13:45,982 | INFO     | software_fj.reserva | Reserva RES-003 procesada. Total: 201600.00
+2026-11-18 13:13:45,982 | DEBUG    | software_fj.reserva | Intento de procesamiento finalizado para RES-003
+2026-11-18 13:13:45,982 | INFO     | software_fj.gestor | Procesar reserva -> OK
+2026-11-18 13:13:45,982 | ERROR    | software_fj.gestor | Cancelar reserva -> OperacionNoPermitidaError: No se puede cancelar una reserva en estado Procesada.
+2026-11-18 13:13:45,982 | ERROR    | software_fj.gestor | Crear reserva -> ReservaInvalidaError: No se pudo crear la reserva: El servicio SRV-003 no está disponible.
+2026-11-18 13:13:45,982 | ERROR    | software_fj.gestor | Crear reserva -> ReservaInvalidaError: No se pudo crear la reserva: La reserva requiere un cliente válido.
+2026-11-18 13:13:45,982 | INFO     | software_fj.gestor | Crear reserva -> OK
+2026-11-18 13:13:45,982 | ERROR    | software_fj.reserva | Fallo al procesar RES-006: Solo se procesan reservas confirmadas.
+2026-11-18 13:13:45,982 | DEBUG    | software_fj.reserva | Intento de procesamiento finalizado para RES-006
+2026-11-18 13:13:45,982 | ERROR    | software_fj.gestor | Procesar reserva -> OperacionNoPermitidaError: Solo se procesan reservas confirmadas.
+2026-11-18 13:13:45,982 | INFO     | software_fj.reserva | Reserva RES-006 cancelada
+2026-11-18 13:13:45,982 | INFO     | software_fj.gestor | Cancelar reserva -> OK
+2026-11-18 13:13:45,982 | ERROR    | software_fj.gestor | Cancelar reserva -> OperacionNoPermitidaError: No se puede cancelar una reserva en estado Cancelada.
+2026-11-18 13:13:45,982 | ERROR    | software_fj.gestor | Procesar reserva -> ReservaInvalidaError: La reserva no existe (la creación falló antes).
+2026-11-18 13:13:45,982 | INFO     | software_fj.simulacion | ===== FIN DE SIMULACIÓN (éxitos=13, fallos=13) =====
