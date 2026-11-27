@@ -1,4 +1,4 @@
-"""Pruebas unitarias básicas. Ejecutar con: python -m unittest discover tests"""
+"""Pruebas unitarias basicas. Ejecutar con: python -m unittest discover tests"""
 import unittest
 
 from software_fj.cliente import Cliente
@@ -10,7 +10,7 @@ from software_fj.servicios import AlquilerEquipo, AsesoriaEspecializada, Reserva
 
 class PruebasSistema(unittest.TestCase):
     def setUp(self):
-        self.cliente = Cliente("Ana Gómez", "1094567890", "ana@correo.com", "3101234567")
+        self.cliente = Cliente("Ana Gomez", "1094567890", "ana@correo.com", "3101234567")
         self.sala = ReservaSala("Sala", 50000, 25)
 
     def test_cliente_invalido(self):

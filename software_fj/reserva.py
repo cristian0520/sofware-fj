@@ -1,4 +1,4 @@
-"""Clase Reserva: integra cliente, servicio, duración y estado."""
+"""Clase Reserva: integra cliente, servicio, duracion y estado."""
 from enum import Enum
 
 from .cliente import Cliente
@@ -25,11 +25,11 @@ class Reserva(EntidadBase):
         super().__init__("RES")
         try:
             if not isinstance(cliente, Cliente):
-                raise ReservaInvalidaError("La reserva requiere un cliente válido.")
+                raise ReservaInvalidaError("La reserva requiere un cliente valido.")
             if not isinstance(servicio, Servicio):
-                raise ReservaInvalidaError("La reserva requiere un servicio válido.")
+                raise ReservaInvalidaError("La reserva requiere un servicio valido.")
             if not servicio.disponible:
-                raise ServicioNoDisponibleError(f"El servicio {servicio.id} no está disponible.")
+                raise ServicioNoDisponibleError(f"El servicio {servicio.id} no esta disponible.")
             servicio.validar_parametros(horas)  # reglas propias de cada servicio
         except ErrorSoftwareFJ as e:  # encadenamiento: se conserva la causa original
             raise ReservaInvalidaError(f"No se pudo crear la reserva: {e}") from e
@@ -65,7 +65,7 @@ class Reserva(EntidadBase):
             raise OperacionNoPermitidaError(
                 f"No se puede confirmar una reserva en estado {self._estado.value}.")
         if not self._servicio.disponible:
-            raise ServicioNoDisponibleError("El servicio dejó de estar disponible.")
+            raise ServicioNoDisponibleError("El servicio dejo de estar disponible.")
         self._estado = EstadoReserva.CONFIRMADA
         log.info("Reserva %s confirmada", self.id)
 
@@ -85,7 +85,7 @@ class Reserva(EntidadBase):
             total = self._servicio.calcular_costo_total(self._horas, impuesto, descuento)
         except ErrorSoftwareFJ as e:
             log.error("Fallo al procesar %s: %s", self.id, e)
-            raise  # se propaga para que el gestor decida qué hacer
+            raise  # se propaga para que el gestor decida que hacer
         else:  # solo si no hubo error
             self._costo_final = total
             self._estado = EstadoReserva.PROCESADA

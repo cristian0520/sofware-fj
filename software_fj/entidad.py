@@ -4,7 +4,7 @@ from itertools import count
 
 
 class EntidadBase(ABC):
-    """Entidad general: toda entidad tiene un identificador único y se puede describir."""
+    """Entidad general: toda entidad tiene un identificador unico y se puede describir."""
 
     _contadores: dict = {}  # un contador independiente por prefijo (CLI, SRV, RES)
 
@@ -20,7 +20,7 @@ class EntidadBase(ABC):
 
     @abstractmethod
     def describir(self) -> str:
-        """Cada entidad concreta debe describirse a sí misma."""
+        """Cada entidad concreta debe describirse a si misma."""
 
     def __str__(self) -> str:
         return self.describir()

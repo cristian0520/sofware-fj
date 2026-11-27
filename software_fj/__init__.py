@@ -1,1 +1,1 @@
-"""Paquete Software FJ: gestión de clientes, servicios y reservas."""
+"""Paquete Software FJ: gestion de clientes, servicios y reservas."""

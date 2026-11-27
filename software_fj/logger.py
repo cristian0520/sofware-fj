@@ -1,8 +1,8 @@
-"""Configuración del archivo de logs (único uso de archivos permitido)."""
+"""Configuracion del archivo de logs (unico uso de archivos permitido)."""
 import logging
 from pathlib import Path
 
-# Carpeta /logs en la raíz del proyecto
+# Carpeta /logs en la raiz del proyecto
 RUTA_LOGS = Path(__file__).resolve().parent.parent / "logs"
 ARCHIVO_LOG = RUTA_LOGS / "software_fj.log"
 

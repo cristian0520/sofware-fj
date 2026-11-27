@@ -6,15 +6,15 @@ cualquier error propio con un solo `except ErrorSoftwareFJ`.
 
 
 class ErrorSoftwareFJ(Exception):
-    """Excepción base de la aplicación."""
+    """Excepcion base de la aplicacion."""
 
 
 class ClienteInvalidoError(ErrorSoftwareFJ):
-    """Se lanza cuando los datos de un cliente no son válidos."""
+    """Se lanza cuando los datos de un cliente no son validos."""
 
 
 class ServicioInvalidoError(ErrorSoftwareFJ):
-    """Se lanza cuando los parámetros de un servicio son inválidos."""
+    """Se lanza cuando los parametros de un servicio son invalidos."""
 
 
 class ServicioNoDisponibleError(ErrorSoftwareFJ):
@@ -22,7 +22,7 @@ class ServicioNoDisponibleError(ErrorSoftwareFJ):
 
 
 class ParametroInvalidoError(ErrorSoftwareFJ):
-    """Se lanza cuando falta un parámetro o su valor no es aceptable."""
+    """Se lanza cuando falta un parametro o su valor no es aceptable."""
 
 
 class ReservaInvalidaError(ErrorSoftwareFJ):
@@ -30,8 +30,8 @@ class ReservaInvalidaError(ErrorSoftwareFJ):
 
 
 class OperacionNoPermitidaError(ErrorSoftwareFJ):
-    """Se lanza cuando se intenta una operación que el estado no permite."""
+    """Se lanza cuando se intenta una operacion que el estado no permite."""
 
 
 class CalculoInconsistenteError(ErrorSoftwareFJ):
-    """Se lanza cuando un cálculo de costos produce un resultado incoherente."""
+    """Se lanza cuando un calculo de costos produce un resultado incoherente."""

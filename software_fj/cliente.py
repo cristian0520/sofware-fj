@@ -28,7 +28,7 @@ class Cliente(EntidadBase):
         if not isinstance(valor, str) or len(valor.strip()) < 3:
             raise ClienteInvalidoError("El nombre debe ser texto de al menos 3 caracteres.")
         if any(c.isdigit() for c in valor):
-            raise ClienteInvalidoError("El nombre no puede contener números.")
+            raise ClienteInvalidoError("El nombre no puede contener numeros.")
         self._nombre = valor.strip().title()
 
     # ---------- documento ----------
@@ -40,7 +40,7 @@ class Cliente(EntidadBase):
     def documento(self, valor: str) -> None:
         valor = str(valor).strip() if valor is not None else ""
         if not valor.isdigit() or not 5 <= len(valor) <= 12:
-            raise ClienteInvalidoError("El documento debe tener entre 5 y 12 dígitos.")
+            raise ClienteInvalidoError("El documento debe tener entre 5 y 12 digitos.")
         self._documento = valor
 
     # ---------- correo ----------
@@ -51,10 +51,10 @@ class Cliente(EntidadBase):
     @correo.setter
     def correo(self, valor: str) -> None:
         if not isinstance(valor, str) or not _PATRON_CORREO.match(valor.strip()):
-            raise ClienteInvalidoError(f"Correo electrónico inválido: {valor!r}")
+            raise ClienteInvalidoError(f"Correo electronico invalido: {valor!r}")
         self._correo = valor.strip().lower()
 
-    # ---------- teléfono ----------
+    # ---------- telefono ----------
     @property
     def telefono(self) -> str:
         return self._telefono
@@ -63,7 +63,7 @@ class Cliente(EntidadBase):
     def telefono(self, valor: str) -> None:
         valor = str(valor).strip() if valor is not None else ""
         if not valor.isdigit() or not 7 <= len(valor) <= 10:
-            raise ClienteInvalidoError("El teléfono debe tener entre 7 y 10 dígitos.")
+            raise ClienteInvalidoError("El telefono debe tener entre 7 y 10 digitos.")
         self._telefono = valor
 
     def describir(self) -> str:

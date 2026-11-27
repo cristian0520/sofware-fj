@@ -31,26 +31,26 @@ class GestorSistema:
         return tuple(self._reservas)
 
     def _ejecutar(self, descripcion: str, funcion):
-        """Ejecuta una operación; si falla, registra el error y la app continúa."""
+        """Ejecuta una operacion; si falla, registra el error y la app continua."""
         try:
             resultado = funcion()
         except ErrorSoftwareFJ as e:  # errores esperados del dominio
             self.fallos += 1
             log.error("%s -> %s: %s", descripcion, type(e).__name__, e)
-            print(f"   ✗ {descripcion}: {type(e).__name__}: {e}")
+            print(f"   [X] {descripcion}: {type(e).__name__}: {e}")
             return None
         except Exception as e:  # cualquier error inesperado tampoco detiene el sistema
             self.fallos += 1
             log.critical("%s -> error inesperado %s: %s", descripcion, type(e).__name__, e)
-            print(f"   ✗ {descripcion}: error inesperado ({type(e).__name__}): {e}")
+            print(f"   [X] {descripcion}: error inesperado ({type(e).__name__}): {e}")
             return None
         else:
             self.exitos += 1
             log.info("%s -> OK", descripcion)
-            print(f"   ✓ {descripcion}")
+            print(f"   [OK] {descripcion}")
             return resultado
 
-    # ---------- operaciones públicas ----------
+    # ---------- operaciones publicas ----------
     def registrar_cliente(self, nombre, documento, correo, telefono):
         def op():
             if any(c.documento == str(documento).strip() for c in self._clientes):
@@ -61,7 +61,7 @@ class GestorSistema:
         return self._ejecutar(f"Registrar cliente '{nombre}'", op)
 
     def registrar_servicio(self, fabrica, descripcion: str):
-        """`fabrica` es una función que crea el servicio (así los errores quedan controlados)."""
+        """`fabrica` es una funcion que crea el servicio (asi los errores quedan controlados)."""
         def op():
             servicio = fabrica()
             self._servicios.append(servicio)
@@ -90,5 +90,5 @@ class GestorSistema:
     def _requerir(reserva):
         """Evita operar sobre una reserva que no se pudo crear (None)."""
         if reserva is None:
-            raise ReservaInvalidaError("La reserva no existe (la creación falló antes).")
+            raise ReservaInvalidaError("La reserva no existe (la creacion fallo antes).")
         return reserva
